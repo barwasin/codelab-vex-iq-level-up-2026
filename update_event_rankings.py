@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import argparse
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from http.cookiejar import CookieJar
 import json
 import math
@@ -16,6 +17,7 @@ from pathlib import Path
 import re
 import sys
 import urllib.request
+from urllib.error import HTTPError
 
 EVENTS = {
     "ES A": (64432, "RE-VIQRC-26-4432", "ES", "A", 1, ("2999A", "2999C", "2999R", "3883X")),
@@ -102,19 +104,23 @@ def read_limited(response) -> bytes:
 
 def anonymous_opener():
     # A new empty cookie jar on every run; no local/browser credentials are used.
-    return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    opener.bootstrapped_events = set()
+    return opener
 
 
 def fetch_division(opener, key: str) -> object:
     cfg = identity(key)
     page_url = cfg["eventUrl"].split("#")[0]
     headers = {"User-Agent": "CodeLab-iSTEMn-Published-Rankings/1.0"}
-    with opener.open(urllib.request.Request(page_url, headers=headers), timeout=30) as response:
-        if response.status != 200 or response.geturl().split("#")[0] != page_url:
-            raise ValueError("Public event page unavailable")
-        page = read_limited(response).decode("utf-8", errors="replace")
-        if cfg["sku"] not in page:
-            raise ValueError("Unexpected public event page")
+    if cfg["eventId"] not in opener.bootstrapped_events:
+        with opener.open(urllib.request.Request(page_url, headers=headers), timeout=30) as response:
+            if response.status != 200 or response.geturl().split("#")[0] != page_url:
+                raise ValueError("Public event page unavailable")
+            page = read_limited(response).decode("utf-8", errors="replace")
+            if cfg["sku"] not in page:
+                raise ValueError("Unexpected public event page")
+        opener.bootstrapped_events.add(cfg["eventId"])
     headers.update({"Accept": "application/json", "Referer": page_url,
                     "X-Requested-With": "XMLHttpRequest"})
     with opener.open(urllib.request.Request(cfg["sourceUrl"], headers=headers), timeout=30) as response:
@@ -132,8 +138,42 @@ def previous_entry(previous: dict, key: str) -> dict:
             "status": "error", "error": "Not yet fetched", "rankings": {}}
 
 
+def parse_stamp(value: str) -> datetime:
+    date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if date.tzinfo is None:
+        raise ValueError("Timestamp must include timezone")
+    return date.astimezone(timezone.utc)
+
+
+def retry_at(header: str | None, attempted: str) -> str:
+    """Honor seconds or HTTP-date; unknown/expired values wait at least one poll."""
+    now = parse_stamp(attempted)
+    retry = now + timedelta(seconds=300)
+    if header:
+        try:
+            if header.strip().isdigit():
+                retry = max(retry, now + timedelta(seconds=int(header.strip())))
+            else:
+                advertised = parsedate_to_datetime(header)
+                if advertised.tzinfo is None:
+                    advertised = advertised.replace(tzinfo=timezone.utc)
+                retry = max(retry, advertised.astimezone(timezone.utc))
+        except (ValueError, TypeError, OverflowError):
+            pass
+    return retry.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def refresh(previous: dict, fetcher=fetch_division, now=stamp) -> tuple[dict, int]:
-    result = {"schemaVersion": 1, "events": {}}
+    started = now()
+    cooldown = previous.get("retryAt") if isinstance(previous, dict) else None
+    if cooldown:
+        try:
+            if parse_stamp(cooldown) > parse_stamp(started):
+                print(f"Source cooldown until {cooldown}; no requests made", flush=True)
+                return copy.deepcopy(previous), 0
+        except (ValueError, TypeError):
+            pass
+    result = {"schemaVersion": 1, "events": {}, "retryAt": None}
     opener, failures = anonymous_opener(), 0
     for key in EVENTS:
         entry = previous_entry(previous, key)
@@ -150,8 +190,26 @@ def refresh(previous: dict, fetcher=fetch_division, now=stamp) -> tuple[dict, in
             failures += 1
             entry.update(status="error", error=type(error).__name__ + ": " + str(error)[:180])
             print(f"{key}: update failed ({type(error).__name__})", file=sys.stderr)
+            if isinstance(error, HTTPError) and error.code == 429:
+                result["retryAt"] = retry_at(error.headers.get("Retry-After"), now())
+                result["events"][key] = entry
+                # The limit applies to this source/session, so do not send more
+                # requests for the other divisions in the same batch.
+                for skipped in list(EVENTS)[list(EVENTS).index(key) + 1:]:
+                    held = previous_entry(previous, skipped)
+                    held.update(status="error", error="Source rate limited; not requested until " + result["retryAt"])
+                    result["events"][skipped] = held
+                    failures += 1
+                break
         result["events"][key] = entry
     return result, failures
+
+
+def save_result(output: Path, result: dict) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(".tmp")
+    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(output)
 
 
 def main() -> int:
@@ -160,10 +218,7 @@ def main() -> int:
     args = parser.parse_args()
     previous = json.loads(args.output.read_text()) if args.output.exists() else {}
     result, failures = refresh(previous)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = args.output.with_suffix(".tmp")
-    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(args.output)
+    save_result(args.output, result)
     print(f"Updated {len(EVENTS) - failures}/{len(EVENTS)} divisions: {args.output}")
     # Failures are represented in the JSON so the UI can show stale data honestly.
     return 0 if failures < len(EVENTS) else 1

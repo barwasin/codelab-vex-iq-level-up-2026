@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from urllib.error import HTTPError
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("updater", Path(__file__).resolve().parent / "update_event_rankings.py")
 updater = importlib.util.module_from_spec(spec)
@@ -116,6 +118,62 @@ class RefreshTests(unittest.TestCase):
         result, failures = updater.refresh(previous, shortened)
         self.assertEqual(failures, 4)
         self.assertEqual(result["events"]["ES A"]["rankings"], previous["events"]["ES A"]["rankings"])
+
+    def test_rate_limit_stops_batch_and_preserves_unattempted_times(self):
+        previous, _ = updater.refresh({}, lambda opener, key: feed(key), lambda: "2026-12-18T13:00:00Z")
+        calls = []
+        def limited(opener, key):
+            calls.append(key)
+            raise HTTPError("https://events.vex.com", 429, "Too Many Requests", {"Retry-After": "900"}, None)
+        result, failures = updater.refresh(previous, limited, lambda: "2026-12-18T13:05:00Z")
+        self.assertEqual(calls, ["ES A"])
+        self.assertEqual(failures, 4)
+        self.assertEqual(result["retryAt"], "2026-12-18T13:20:00Z")
+        self.assertEqual(result["events"]["ES B"]["lastAttemptAt"], "2026-12-18T13:00:00Z")
+        self.assertEqual(result["events"]["ES A"]["fetchedAt"], "2026-12-18T13:00:00Z")
+        self.assertEqual(result["events"]["MS A"]["rankings"], previous["events"]["MS A"]["rankings"])
+
+    def test_cooldown_makes_no_requests_or_timestamp_changes(self):
+        previous, _ = updater.refresh({}, lambda opener, key: feed(key), lambda: "2026-12-18T13:00:00Z")
+        previous["retryAt"] = "2026-12-18T14:00:00Z"
+        def forbidden(opener, key):
+            self.fail("No source request is permitted during cooldown")
+        result, failures = updater.refresh(previous, forbidden, lambda: "2026-12-18T13:10:00Z")
+        self.assertEqual(result, previous)
+        self.assertEqual(failures, 0)
+
+    def test_expired_cooldown_can_refresh_and_is_cleared(self):
+        previous = {"retryAt": "2026-12-18T13:00:00Z"}
+        result, failures = updater.refresh(previous, lambda opener, key: feed(key), lambda: "2026-12-18T13:05:00Z")
+        self.assertEqual(failures, 0)
+        self.assertIsNone(result["retryAt"])
+
+    def test_retry_after_http_date_or_missing_header(self):
+        self.assertEqual(updater.retry_at("Fri, 18 Dec 2026 15:00:00 GMT", "2026-12-18T13:00:00Z"), "2026-12-18T15:00:00Z")
+        self.assertEqual(updater.retry_at(None, "2026-12-18T13:00:00Z"), "2026-12-18T13:05:00Z")
+
+    def test_bootstraps_only_once_per_public_event(self):
+        class Response:
+            status = 200
+            def __init__(self, url):
+                self.url = url
+                self.headers = {"Content-Type": "application/json"}
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def geturl(self): return self.url
+            def read(self, limit):
+                return b'{}' if "/api/" in self.url else b'RE-VIQRC-26-4432 RE-VIQRC-26-4433'
+        class Opener:
+            bootstrapped_events = set()
+            urls = []
+            def open(self, request, timeout):
+                self.urls.append(request.full_url)
+                return Response(request.full_url)
+        opener = Opener()
+        for key in updater.EVENTS:
+            updater.fetch_division(opener, key)
+        self.assertEqual(len(opener.urls), 6)
+        self.assertEqual(sum("/api/" not in url for url in opener.urls), 2)
 
 
 if __name__ == "__main__":
