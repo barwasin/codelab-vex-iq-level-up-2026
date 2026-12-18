@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CodeLab VEX">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CodeLab VEX">
 <title>CodeLab · VEX IQ Level Up · Team scouting 18 Dec 2026</title>
 <style>
 :root{--black:#111111;--black-soft:#262626;--red:#c9192d;--red-highlight:#ff6875;--ink:#171717;--muted:#606060;--line:#dedede;--paper:#fff;--bg:#f5f5f5;--red-deep:#a40f22;--sans:Tahoma,"Noto Sans Thai",Arial,sans-serif}
@@ -33,13 +33,13 @@
   <nav class="teamnav" id="teamnav" aria-label="เลือกทีม"></nav>
   <div class="scopebar">
     <div class="scope-label">ทุกแมตช์ · 18–19 ธันวาคม 2026</div>
-    <div class="controls"><label><span class="sr-only">เขตเวลา </span><select id="timezone" aria-label="เขตเวลา"><option value="china">เวลาจีน · UTC+8</option><option value="thailand">เวลาไทย · UTC+7</option></select></label><button class="plainbtn" id="printBtn">พิมพ์ / บันทึก PDF</button></div>
+    <div class="controls"><label><span class="sr-only">เขตเวลา </span><select id="timezone" aria-label="เขตเวลา"><option value="china">เวลาจีน · UTC+8</option><option value="thailand">เวลาไทย · UTC+7</option></select></label><button class="plainbtn" id="refreshSkills" type="button">รีเฟรชอันดับ</button><button class="plainbtn" id="printBtn">พิมพ์ / บันทึก PDF</button></div>
   </div>
   <section class="teamhero" aria-label="ทีมที่เลือก"><div><h2 id="selectedTitle"></h2><p id="selectedSubtitle"></p></div><button class="profilelink" id="ownProfile">ข้อมูลทีมและแหล่งอ้างอิง</button></section>
   <section class="metricgrid" id="metrics" aria-label="สรุปข้อมูล"></section>
-  <div class="notice"><span class="icon">i</span><div><b>Skills ทางการ ณ 18 ธ.ค. 2026 · 13:35 น. จีน</b> · อันดับโลกแยก ES / MS จาก VEX Events ตารางแข่งอ้างอิง PDF ของผู้จัดและอาจเปลี่ยนตามสนามจริง ไฟล์นี้ไม่ใช่ผลสด · เครื่องหมาย — หมายถึงไม่พบใน World Skills ที่เผยแพร่ ณ เวลาตรวจ ไม่ใช่คะแนน 0</div></div>
+  <div class="notice"><span class="icon">i</span><div><b>อันดับสกิลโลกล่าสุดจาก VEX Events</b><div id="skillsStatus" role="status" aria-live="polite">กำลังเชื่อมต่อข้อมูลอันดับ…</div><div>ตรวจอัตโนมัติทุก 2 นาทีขณะเปิดหน้านี้ · เวลาที่แสดงคือเวลาที่ดึงข้อมูล ไม่ใช่เวลาที่ผู้จัดเผยแพร่ คะแนนจะเปลี่ยนหลังผู้จัดส่งผลขึ้น VEX Events · ตารางแข่งและรางวัลเป็นข้อมูลที่รวบรวมไว้</div></div></div>
   <section class="panel" aria-label="ตารางแมตช์"><div class="panelhead"><div><h3 id="tableHeading">ทุกแมตช์</h3><p id="tableDescription"></p></div><label class="search"><input id="search" type="search" placeholder="ค้นหารหัสทีม ชื่อทีม หรือสนาม…" aria-label="ค้นหาในตาราง"></label></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="legend"><span><strong>D</strong> = Driving Skills</span><span><strong>P</strong> = Autonomous Coding Skills</span><span><strong>รวม</strong> = D + P ในผล Skills ของแหล่งข้อมูล</span><span>คะแนน Skills ใช้ประกอบข้อมูล ไม่ใช่คำทำนายคะแนน Teamwork</span></div></section>
-  <details class="appendix" id="sourcesAppendix"><summary>แหล่งอ้างอิง ขอบเขตข้อมูล และวิธีอ่านรายงาน</summary><div class="appendixinner"><p>แมตช์ทั้งหมดดึงจาก Qualification Match List ของผู้จัด ลงวันที่ 18 ธันวาคม 2026 เลข Q ต้องอ่านคู่กับดิวิชัน เพราะแต่ละดิวิชันเริ่มนับ Q แยกกัน รายงานนี้รวมเฉพาะ 8 ทีมที่เลือก และแสดงทีมที่ลงสนามร่วมกันในแต่ละแมตช์</p><div class="sourcegrid" id="pdfSources"></div><p><b>อันดับและสกิล:</b> ใช้ข้อมูลฤดูกาล 2026–2027 Level Up เท่านั้น และระบุระดับ ES / MS ในแต่ละรายการ วันที่อัปเดตอาจต่างกันตามแหล่งข้อมูล จึงควรเปิดลิงก์ของทีมเพื่อตรวจสอบก่อนใช้ตัดสินใจ</p><p><b>รางวัล:</b> แสดงเฉพาะรายการในฤดูกาลนี้ที่ค้นพบและตรวจสอบได้ “ไม่พบรางวัลที่ยืนยันได้” ไม่ได้ยืนยันว่าทีมไม่เคยได้รับรางวัล ส่วนประวัติที่ไม่ได้เผยแพร่หรืออ่านไม่ได้จะแสดงว่า “ยังไม่ยืนยันข้อมูลรางวัล”</p><p><b>รูปแบบรายงาน:</b> เว็บแอปนี้แสดงข้อมูลที่บันทึกไว้ ข้อมูลไม่อัปเดตอัตโนมัติ เปิดผ่านลิงก์บนมือถือได้ และเพิ่มไปยังหน้าจอหลักได้จากเมนูของเบราว์เซอร์</p><h4 style="font-size:12px;margin-bottom:3px">แหล่งข้อมูลทีมในรายงาน</h4><ul class="sourcelist" id="allSources"></ul></div></details>
+  <details class="appendix" id="sourcesAppendix"><summary>แหล่งอ้างอิง ขอบเขตข้อมูล และวิธีอ่านรายงาน</summary><div class="appendixinner"><p>แมตช์ทั้งหมดดึงจาก Qualification Match List ของผู้จัด ลงวันที่ 18 ธันวาคม 2026 เลข Q ต้องอ่านคู่กับดิวิชัน เพราะแต่ละดิวิชันเริ่มนับ Q แยกกัน รายงานนี้รวมเฉพาะ 8 ทีมที่เลือก และแสดงทีมที่ลงสนามร่วมกันในแต่ละแมตช์</p><div class="sourcegrid" id="pdfSources"></div><p><b>อันดับและสกิล:</b> ใช้ข้อมูลฤดูกาล 2026–2027 Level Up เท่านั้น และระบุระดับ ES / MS ในแต่ละรายการ วันที่อัปเดตอาจต่างกันตามแหล่งข้อมูล จึงควรเปิดลิงก์ของทีมเพื่อตรวจสอบก่อนใช้ตัดสินใจ</p><p><b>รางวัล:</b> แสดงเฉพาะรายการในฤดูกาลนี้ที่ค้นพบและตรวจสอบได้ “ไม่พบรางวัลที่ยืนยันได้” ไม่ได้ยืนยันว่าทีมไม่เคยได้รับรางวัล ส่วนประวัติที่ไม่ได้เผยแพร่หรืออ่านไม่ได้จะแสดงว่า “ยังไม่ยืนยันข้อมูลรางวัล”</p><p><b>รูปแบบรายงาน:</b> อันดับและคะแนน Skills ตรวจอัตโนมัติทุก 2 นาทีขณะเปิดหน้า และกดรีเฟรชได้ เมื่อเชื่อมต่อไม่ได้จะแสดงข้อมูลที่บันทึกไว้พร้อมเวลาที่ดึงสำเร็จล่าสุด ตารางแข่งและรางวัลไม่อัปเดตอัตโนมัติ ลิงก์และข้อมูลล่าสุดต้องใช้อินเทอร์เน็ต</p><h4 style="font-size:12px;margin-bottom:3px">แหล่งข้อมูลทีมในรายงาน</h4><ul class="sourcelist" id="allSources"></ul></div></details>
   <div class="footer"><div><strong>CodeLab Thailand</strong> · Team scouting · VEX IQ Level Up 2026–2027</div><div id="footerStats"></div></div>
 </main>
 <div class="modalback" id="modalBack" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><div class="modalhead"><div><h2 id="modalTitle"></h2><p id="modalSubtitle"></p></div><button class="closebtn" id="closeModal" aria-label="ปิดข้อมูลทีม">×</button></div><div class="modalbody" id="modalBody"></div></section></div>
@@ -58,14 +58,89 @@ const str=v=>typeof v==='string'?v:Array.isArray(v)?v.map(str).join('\n'):v?JSON
 const safeUrl=v=>{try{const u=new URL(typeof v==='string'?v:v?.url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}};
 const link=(url,text,cls='')=>safeUrl(url)?`<a class="${cls}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`:esc(text);
 const gradeFor=team=>research[team]?.grade||raw.find(m=>m.team1===team||m.team2===team)?.division.split(' ')[0]||'';
-const profile=team=>({team,name:null,country:null,grade:gradeFor(team),rank:null,total:null,driver:null,programming:null,awards:[],sources:[],...(research[team]||{})});
+const SKILLS_INTERVAL=120000, SKILLS_SEASON=203, SKILLS_CACHE='codelab-skills-203-v1';
+const liveSkills=Object.create(null);
+const skillGrades={ES:{fetchedAt:0,loading:false,error:'',cached:false,sequence:0,promise:null},MS:{fetchedAt:0,loading:false,error:'',cached:false,sequence:0,promise:null}};
+const skillsApi=grade=>'https://events.vex.com/api/seasons/'+SKILLS_SEASON+'/skills?grade_level='+encodeURIComponent(grade==='ES'?'Elementary':'Middle School');
+const requiredTeams=grade=>Object.keys(research).filter(t=>gradeFor(t)===grade);
+const requestedGrades=()=>state.team==='all'?['ES','MS']:[gradeFor(state.team)];
+const skillStamp=value=>{try{return new Intl.DateTimeFormat('th-TH-u-ca-gregory',{dateStyle:'short',timeStyle:'medium',timeZone:'Asia/Shanghai'}).format(new Date(value))+' จีน'}catch{return String(value)}};
+const finiteWhole=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&Number.isInteger(value);
+function validateSkillsFeed(rows,grade){
+ const expected=grade==='ES'?'Elementary':'Middle School';
+ const baseline=Math.max(...requiredTeams(grade).map(t=>Number(research[t].rankingTeams)||0));
+ if(!Array.isArray(rows)||rows.length<Math.max(100,baseline))throw new Error('ข้อมูลอันดับไม่ครบ');
+ const records=Object.create(null),seen=new Set(),ranks=new Set();
+ for(const row of rows){
+  const team=row?.team,score=row?.scores,code=team?.team;
+  if(!team||typeof code!=='string'||!/^\d+[A-Z]$/.test(code)||seen.has(code)||!finiteWhole(row.rank)||row.rank<1||ranks.has(row.rank)||team.program!=='VIQRC'||team.gradeLevel!==expected||!/2026\s*[-–]\s*2027/.test(row.event?.seasonName||'')||!/Level Up/i.test(row.event?.seasonName||''))throw new Error('รูปแบบข้อมูลอันดับไม่ถูกต้อง');
+  seen.add(code);ranks.add(row.rank);
+  if(research[code]&&gradeFor(code)===grade){if(!score||!finiteWhole(score.score)||!finiteWhole(score.driver)||!finiteWhole(score.programming)||score.driver+score.programming!==score.score)throw new Error('คะแนนทีมไม่ถูกต้อง');records[code]={rank:row.rank,total:score.score,driver:score.driver,programming:score.programming,rankingTeams:rows.length};}
+ }
+ // A filtered or truncated response must never remove a previously ranked home team.
+ if(Math.max(...ranks)!==rows.length)throw new Error('อันดับในรุ่นไม่ครบ');
+ for(const code of requiredTeams(grade).filter(t=>number(research[t].rank)||number(liveSkills[t]?.rank)))if(!seen.has(code))throw new Error('ข้อมูลทีมในรุ่นไม่ครบ');
+ for(const code of requiredTeams(grade))if(!records[code])records[code]={rank:null,total:null,driver:null,programming:null,rankingTeams:rows.length};
+ return records;
+}
+function applySkillRecords(grade,records,fetchedAt,cached=false){
+ const current=skillGrades[grade];
+ if(fetchedAt<current.fetchedAt)return false;
+ for(const code of requiredTeams(grade))liveSkills[code]={...records[code],skillsRetrievedAt:fetchedAt,skillsSource:skillsApi(grade),skillsSourceType:'official',skillsUpdated:null};
+ current.fetchedAt=fetchedAt;current.cached=cached;current.error='';return true;
+}
+function persistSkills(){
+ try{const grades={};for(const grade of ['ES','MS']){const g=skillGrades[grade];if(g.fetchedAt)grades[grade]={fetchedAt:g.fetchedAt,records:Object.fromEntries(requiredTeams(grade).map(t=>[t,liveSkills[t]]))}}localStorage.setItem(SKILLS_CACHE,JSON.stringify({season:SKILLS_SEASON,grades}))}catch{}
+}
+function restoreSkills(){
+ try{
+  const cache=JSON.parse(localStorage.getItem(SKILLS_CACHE)||'null');if(cache?.season!==SKILLS_SEASON)return;
+  for(const grade of ['ES','MS']){
+   const stored=cache.grades?.[grade],now=Date.now();
+   if(!stored||!Number.isFinite(stored.fetchedAt)||stored.fetchedAt<1||stored.fetchedAt>now+60000||now-stored.fetchedAt>7*86400000)continue;
+   const valid=requiredTeams(grade).every(t=>{const v=stored.records?.[t];return v&&finiteWhole(v.rankingTeams)&&v.rankingTeams>=100&&(v.rank===null?v.total===null&&v.driver===null&&v.programming===null:finiteWhole(v.rank)&&v.rank>0&&finiteWhole(v.total)&&finiteWhole(v.driver)&&finiteWhole(v.programming)&&v.driver+v.programming===v.total)});
+   if(valid)applySkillRecords(grade,stored.records,stored.fetchedAt,true);
+  }
+ }catch{}
+}
+function skillRecordStatus(p){
+ const g=skillGrades[p.grade];
+ if(g?.fetchedAt){const stale=g.error||g.cached||Date.now()-g.fetchedAt>SKILLS_INTERVAL;return(stale?'ข้อมูลที่บันทึกไว้ · ':'ดึงล่าสุด · ')+skillStamp(g.fetchedAt)}
+ return'ข้อมูลตั้งต้น · '+skillStamp(p.skillsUpdated||'2026-12-18T05:35:00Z');
+}
+function renderSkillsStatus(){
+ const grades=requestedGrades(),loading=grades.some(g=>skillGrades[g]?.loading);
+ const text=grades.map(grade=>{const g=skillGrades[grade];if(g.loading)return grade+' กำลังดึงอันดับล่าสุด…';if(g.error)return grade+' อัปเดตไม่ได้ · '+(g.fetchedAt?'แสดงข้อมูลที่ดึงเมื่อ '+skillStamp(g.fetchedAt):'แสดงข้อมูลตั้งต้น 18 ธ.ค. 2026');if(g.fetchedAt)return grade+' '+(g.cached?'ข้อมูลที่บันทึกไว้ · ดึงเมื่อ ':'ดึงล่าสุด ')+skillStamp(g.fetchedAt);return grade+' ข้อมูลตั้งต้น 18 ธ.ค. 2026'}).join(' · ');
+ document.getElementById('skillsStatus').textContent=text;
+ const button=document.getElementById('refreshSkills');button.disabled=loading;button.textContent=loading?'กำลังอัปเดต…':'รีเฟรชอันดับ';
+}
+function refreshSkillGrade(grade,force=false){
+ const current=skillGrades[grade];if(!current)return Promise.resolve();
+ if(current.promise)return current.promise;
+ if(!force&&current.fetchedAt&&!current.cached&&Date.now()-current.fetchedAt<SKILLS_INTERVAL)return Promise.resolve();
+ const sequence=++current.sequence;current.loading=true;current.error='';renderSkillsStatus();
+ current.promise=(async()=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const response=await fetch(skillsApi(grade),{credentials:'omit',cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const records=validateSkillsFeed(await response.json(),grade);
+   if(sequence!==current.sequence)return;
+   applySkillRecords(grade,records,Date.now());persistSkills();
+  }catch(error){if(sequence===current.sequence)current.error='เชื่อมต่อ VEX Events ไม่สำเร็จ'}
+  finally{clearTimeout(timer);if(sequence===current.sequence){current.loading=false;current.promise=null;render();if(openProfileTeam){const focus=restoreFocus;showProfile(openProfileTeam);restoreFocus=focus}}}
+ })();return current.promise;
+}
+function refreshSkills(force=false){if(document.hidden&&!force)return Promise.resolve([]);return Promise.allSettled(requestedGrades().map(g=>refreshSkillGrade(g,force)))}
+
+const profile=team=>{const p={team,name:null,country:null,grade:gradeFor(team),rank:null,total:null,driver:null,programming:null,awards:[],sources:[],...(research[team]||{}),...(liveSkills[team]||{})};if(skillGrades[p.grade]?.fetchedAt)p.notes='อันดับสกิลโลกและคะแนนจาก VEX Events ที่ดึงเมื่อ '+skillStamp(skillGrades[p.grade].fetchedAt)+' (UTC+8) เวลาดังกล่าวเป็นเวลาที่ดึงข้อมูล ไม่ใช่เวลาเผยแพร่ของผู้จัด ประวัติรางวัลเป็นข้อมูลที่รวบรวมไว้และไม่ได้รีเฟรชอัตโนมัติ';return p};
 const minute=m=>{const t=m.time.match(/(\d+):(\d+)\s*(AM|PM)/);return(Number(t[1])%12+(t[3]==='PM'?12:0))*60+Number(t[2])};
 const timeText=m=>{let n=minute(m)-(state.timezone==='thailand'?60:0);return`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`};
 const dateText=d=>d==='2026-12-18'?'ศุกร์ 18 ธ.ค. 2026':'เสาร์ 19 ธ.ค. 2026';
 const uniqueMatches=[...new Map(raw.map(m=>[m.date+'|'+m.division+'|'+m.q,m])).values()].sort((a,b)=>a.date.localeCompare(b.date)||minute(a)-minute(b)||a.field.localeCompare(b.field));
 const gradeLong=g=>g==='ES'?'Elementary School':g==='MS'?'Middle School':g||'ยังไม่ยืนยันระดับ';
 function rankHtml(p){return number(p.rank)?`<div class="rank">#${fmt(p.rank)}<small>${esc(p.grade||'')} โลก</small></div>`:'<div class="unverified">ไม่พบใน World Skills ที่เผยแพร่</div>'}
-function skillHtml(p){return `${rankHtml(p)}<div class="skillsline"><b>รวม ${fmt(p.total)}</b><span>D ${fmt(p.driver)}</span><span>P ${fmt(p.programming)}</span></div><div class="skillslabel">${esc(p.rankingScope||('World Skills · '+(p.grade||'ไม่ระบุระดับ')))}</div>${p.skillsSourceType==='official'?'<span class="badge-known">VEX Events · ทางการ</span>':''}`}
+function skillHtml(p){return `${rankHtml(p)}<div class="skillsline"><b>รวม ${fmt(p.total)}</b><span>D ${fmt(p.driver)}</span><span>P ${fmt(p.programming)}</span></div><div class="skillslabel">${esc(p.rankingScope||('World Skills · '+(p.grade||'ไม่ระบุระดับ')))}</div>${p.skillsSourceType==='official'?'<span class="badge-known">VEX Events · ทางการ</span>':''}<div class="skillslabel">${esc(skillRecordStatus(p))}</div>`}
 function awardsUnavailable(p){return /unavailable|unknown|pending|not.?verif|not.?access|incomplete/i.test(str(p.awardsStatus||p.awardStatus||p.status))}
 function awardSummary(p){const awards=Array.isArray(p.awards)?p.awards:[];if(!awards.length)return`<span class="unverified">${awardsUnavailable(p)?'ยังไม่ยืนยันข้อมูลรางวัล':'ไม่พบรางวัลที่ยืนยันได้'}</span>`;return awards.slice(0,2).map(a=>`<div class="award"><strong>${esc(a.name||a.award||'รางวัล')}</strong><small>${esc(a.date||'')}${a.event?' · '+esc(a.event):''}</small></div>`).join('')+(awards.length>2?`<button class="awardtoggle" data-profile="${esc(p.team)}">ดูครบ ${awards.length} รางวัล</button>`:'')}
 function sourceItems(p){const list=[];const add=x=>{if(!x)return;if(typeof x==='string'){if(safeUrl(x))list.push({url:x,title:x})}else if(x.url||x.href)list.push({url:x.url||x.href,title:x.title||x.name||x.url||x.href})};(Array.isArray(p.sources)?p.sources:[]).forEach(add);add(p.skillsSource);(p.awards||[]).forEach(a=>{if(a.url)add({url:a.url,title:a.event||a.name});if(a.primarySource)add({url:a.primarySource,title:(a.event||a.name)+' · แหล่งทางการ'})});return[...new Map(list.filter(s=>safeUrl(s.url)).map(s=>[s.url,s])).values()]}
@@ -102,25 +177,31 @@ function render(){
  }
  document.getElementById('tbody').innerHTML=html||`<tr><td colspan="${all?6:5}" class="empty">${state.query?'ไม่พบข้อมูลที่ตรงกับคำค้น':'ไม่มีแมตช์ตามเงื่อนไขที่เลือก'}</td></tr>`;
  document.getElementById('footerStats').textContent=`${uniqueMatches.length} แมตช์ไม่ซ้ำ · ข้อมูล 18–19 ธ.ค. 2026 · ข้อมูลที่บันทึกไว้`;
+ renderSkillsStatus();
  const s=new URLSearchParams();s.set('team',state.team);s.set('tz',state.timezone);try{history.replaceState(null,'','#'+s.toString())}catch{}
 }
-let restoreFocus=null;
-function showProfile(team){const p=profile(team),sources=sourceItems(p),awards=Array.isArray(p.awards)?p.awards:[];restoreFocus=document.activeElement;document.getElementById('modalTitle').textContent=team;document.getElementById('modalSubtitle').textContent=[p.name,p.country,gradeLong(p.grade)].filter(Boolean).join(' · ');document.getElementById('modalBody').innerHTML=`<div class="modalmetrics"><div><b>${number(p.rank)?'#'+fmt(p.rank):'—'}</b><span>World Skills · ${esc(p.grade)} โลก</span></div><div><b>${fmt(p.total)}</b><span>Skills รวม</span></div><div><b>${fmt(p.driver)}</b><span>Driving Skills</span></div><div><b>${fmt(p.programming)}</b><span>Autonomous Coding Skills</span></div></div><div class="sub">${esc(p.rankingScope||'อันดับโลกแยกระดับ ES / MS')} · ฤดูกาล 2026–2027 Level Up${p.skillsUpdated?'<br>Snapshot: '+esc(p.skillsUpdated)+' · 13:35 น. จีน (UTC+8)':''}</div>${p.skillsSource?'<div class="sub">'+link(p.skillsSource,'แหล่งข้อมูล Skills')+'</div>':''}<h3>ประวัติรางวัลที่ตรวจพบในฤดูกาลนี้</h3>${awards.length?awards.map(a=>`<div class="award"><strong>${esc(a.name||a.award||'รางวัล')}</strong><small>${esc(a.date||'ไม่ระบุวันที่')} · ${a.url?link(a.url,a.event||'รายการแข่งขัน'):esc(a.event||'ยังไม่ระบุรายการ')}</small></div>`).join(''):`<p class="unverified">${awardsUnavailable(p)?'ยังไม่ยืนยันข้อมูลรางวัล':'ไม่พบรางวัลที่ยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ'}</p>`}${p.notes?`<h3>หมายเหตุข้อมูล</h3><div class="notes">${esc(str(p.notes))}</div>`:''}<h3>แหล่งอ้างอิงของทีม</h3>${sources.length?'<ul class="sourcelist">'+sources.map(s=>'<li>'+link(s.url,s.title)+'</li>').join('')+'</ul>':'<p class="unverified">ยังไม่มีแหล่งอ้างอิงที่ยืนยันได้</p>'}<p class="sub">เครื่องหมาย — = ยังไม่ยืนยันค่า · คะแนนและอันดับไม่อัปเดตอัตโนมัติในไฟล์นี้</p>`;document.getElementById('modalBack').classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeModal').focus()}
-function hideProfile(){document.getElementById('modalBack').classList.remove('open');document.body.style.overflow='';restoreFocus?.focus()}
+let restoreFocus=null,openProfileTeam=null;
+function showProfile(team){openProfileTeam=team;const p=profile(team),sources=sourceItems(p),awards=Array.isArray(p.awards)?p.awards:[];restoreFocus=document.activeElement;document.getElementById('modalTitle').textContent=team;document.getElementById('modalSubtitle').textContent=[p.name,p.country,gradeLong(p.grade)].filter(Boolean).join(' · ');document.getElementById('modalBody').innerHTML=`<div class="modalmetrics"><div><b>${number(p.rank)?'#'+fmt(p.rank):'—'}</b><span>World Skills · ${esc(p.grade)} โลก</span></div><div><b>${fmt(p.total)}</b><span>Skills รวม</span></div><div><b>${fmt(p.driver)}</b><span>Driving Skills</span></div><div><b>${fmt(p.programming)}</b><span>Autonomous Coding Skills</span></div></div><div class="sub">${esc(p.rankingScope||'อันดับโลกแยกระดับ ES / MS')} · ฤดูกาล 2026–2027 Level Up<br>${esc(skillRecordStatus(p))}</div>${p.skillsSource?'<div class="sub">'+link(p.skillsSource,'แหล่งข้อมูล Skills')+'</div>':''}<h3>ประวัติรางวัลที่ตรวจพบในฤดูกาลนี้</h3>${awards.length?awards.map(a=>`<div class="award"><strong>${esc(a.name||a.award||'รางวัล')}</strong><small>${esc(a.date||'ไม่ระบุวันที่')} · ${a.url?link(a.url,a.event||'รายการแข่งขัน'):esc(a.event||'ยังไม่ระบุรายการ')}</small></div>`).join(''):`<p class="unverified">${awardsUnavailable(p)?'ยังไม่ยืนยันข้อมูลรางวัล':'ไม่พบรางวัลที่ยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ'}</p>`}${p.notes?`<h3>หมายเหตุข้อมูล</h3><div class="notes">${esc(str(p.notes))}</div>`:''}<h3>แหล่งอ้างอิงของทีม</h3>${sources.length?'<ul class="sourcelist">'+sources.map(s=>'<li>'+link(s.url,s.title)+'</li>').join('')+'</ul>':'<p class="unverified">ยังไม่มีแหล่งอ้างอิงที่ยืนยันได้</p>'}<p class="sub">เครื่องหมาย — = ไม่พบในอันดับที่เผยแพร่ ณ เวลาที่ดึงข้อมูล · ตรวจอันดับทุก 2 นาทีเมื่อเปิดหน้าและเชื่อมต่ออินเทอร์เน็ต</p>`;document.getElementById('modalBack').classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeModal').focus()}
+function hideProfile(){openProfileTeam=null;document.getElementById('modalBack').classList.remove('open');document.body.style.overflow='';restoreFocus?.focus()}
 document.getElementById('teamnav').innerHTML=[['all','ทุกทีม'],...chosen.map(t=>[t,t])].map(([id,label])=>`<button class="teambtn" data-team="${id}" aria-pressed="false">${label}${id!=='all'?`<span class="grade">${esc(gradeFor(id))}</span>`:''}</button>`).join('');
-document.getElementById('teamnav').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(b){state.team=b.dataset.team;render()}});
+document.getElementById('teamnav').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(b){state.team=b.dataset.team;render();refreshSkills()}});
 document.getElementById('timezone').addEventListener('change',e=>{state.timezone=e.target.value;render()});
 document.getElementById('search').addEventListener('input',e=>{state.query=e.target.value.trim().toLowerCase();render()});
+document.getElementById('refreshSkills').addEventListener('click',()=>refreshSkills(true));
 document.getElementById('printBtn').addEventListener('click',()=>window.print());
 document.getElementById('ownProfile').addEventListener('click',()=>showProfile(state.team));
-document.getElementById('tbody').addEventListener('click',e=>{const p=e.target.closest('[data-profile]');const s=e.target.closest('[data-select]');if(p)showProfile(p.dataset.profile);else if(s){state.team=s.dataset.select;render()}});
+document.getElementById('tbody').addEventListener('click',e=>{const p=e.target.closest('[data-profile]');const s=e.target.closest('[data-select]');if(p)showProfile(p.dataset.profile);else if(s){state.team=s.dataset.select;render();refreshSkills()}});
 document.getElementById('closeModal').addEventListener('click',hideProfile);
 document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')hideProfile()});
 document.addEventListener('keydown',e=>{const back=document.getElementById('modalBack');if(!back.classList.contains('open'))return;if(e.key==='Escape')hideProfile();if(e.key==='Tab'){const els=[...back.querySelectorAll('button,a[href],input,select,[tabindex="0"]')].filter(x=>!x.hidden);const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 document.getElementById('pdfSources').innerHTML=Object.entries(pdfs).map(([name,grade])=>`<div class="sourceitem"><a href="${eventUrl(grade)}" target="_blank" rel="noopener">${esc(name)}</a><small>ตารางผู้จัด · 18 ธ.ค. 2026 · ลิงก์รายการแข่งทางการ</small></div>`).join('');
 const fullSources=new Map();Object.values(research).forEach(p=>sourceItems(p).forEach(s=>fullSources.set(s.url,s)));document.getElementById('allSources').innerHTML=[...fullSources.values()].map(s=>'<li>'+link(s.url,s.title)+'</li>').join('')||'<li>ยังไม่ยืนยันแหล่งข้อมูลทีม</li>';
 try{const params=new URLSearchParams(location.hash.slice(1));if(chosen.includes(params.get('team'))||params.get('team')==='all')state.team=params.get('team');if(['china','thailand'].includes(params.get('tz')))state.timezone=params.get('tz');document.getElementById('timezone').value=state.timezone}catch{}
+restoreSkills();
 render();
+refreshSkills();
+setInterval(()=>refreshSkills(),SKILLS_INTERVAL);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSkills()});
 </script>
 </body>
 </html>
