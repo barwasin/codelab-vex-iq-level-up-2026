@@ -1,6 +1,8 @@
 # CodeLab VEX IQ Level Up
 
-Mobile web app with all eight qualification matches for each selected team.
+Parent-facing CodeLab competition dashboard with all eight qualification matches for each selected team.
+
+The interface prioritizes team standings, scores and schedules. Update times appear in a compact neutral strip; detailed source and refresh information is available under the expandable competition information section. Score data and automatic refresh behavior are unchanged.
 
 - Teams: 2999A, 2999C, 2999R, 3883A, 3883F, 3883V, 3883X, 3883Y
 - Schedule: 18–19 December 2026, iSTEMn Signature Event, Wuxi, China
