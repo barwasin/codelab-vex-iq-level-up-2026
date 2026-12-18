@@ -9,10 +9,10 @@
       "divisionId": 1,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-a",
-      "fetchedAt": "2026-12-18T12:51:40Z",
-      "lastAttemptAt": "2026-12-18T21:20:20Z",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "fetchedAt": "2026-12-18T23:04:00Z",
+      "lastAttemptAt": "2026-12-18T23:04:00Z",
+      "status": "ok",
+      "error": null,
       "rankings": {
         "1007A": {
           "rank": 60,
@@ -450,10 +450,10 @@
       "divisionId": 2,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/2/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-b",
-      "fetchedAt": "2026-12-18T12:51:41Z",
-      "lastAttemptAt": "2026-12-18T21:20:21Z",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "fetchedAt": "2026-12-18T23:04:01Z",
+      "lastAttemptAt": "2026-12-18T23:04:01Z",
+      "status": "ok",
+      "error": null,
       "rankings": {
         "10492V": {
           "rank": 37,
@@ -909,10 +909,10 @@
       "divisionId": 1,
       "sourceUrl": "https://events.vex.com/api/v2/events/64433/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-a",
-      "fetchedAt": "2026-12-18T12:51:41Z",
-      "lastAttemptAt": "2026-12-18T21:20:21Z",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "fetchedAt": "2026-12-18T23:04:01Z",
+      "lastAttemptAt": "2026-12-18T23:04:01Z",
+      "status": "ok",
+      "error": null,
       "rankings": {
         "12184Z": {
           "rank": 6,
@@ -1152,10 +1152,10 @@
       "divisionId": 2,
       "sourceUrl": "https://events.vex.com/api/v2/events/64433/divisions/2/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-b",
-      "fetchedAt": "2026-12-18T12:51:41Z",
-      "lastAttemptAt": "2026-12-18T21:20:22Z",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "fetchedAt": "2026-12-18T23:04:02Z",
+      "lastAttemptAt": "2026-12-18T23:04:02Z",
+      "status": "ok",
+      "error": null,
       "rankings": {
         "1032V": {
           "rank": 3,
@@ -1393,5 +1393,6 @@
         }
       }
     }
-  }
+  },
+  "retryAt": null
 }
