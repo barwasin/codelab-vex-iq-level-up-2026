@@ -8,6 +8,8 @@ on:
     paths:
       - 'update_event_rankings.py'
       - 'test_event_rankings.py'
+      - 'collect_event_rankings.py'
+      - 'test_collect_event_rankings.py'
       - '.github/workflows/event-rankings.yml'
 
 permissions:
@@ -20,43 +22,27 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 345
     steps:
       - name: Check event window
         id: window
-        env:
-          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$EVENT_NAME" != schedule ] || [ "$(date -u +%s)" -le "$(date -u -d '2026-12-20 16:00:00' +%s)" ]; then
+          if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-20 16:00:00' +%s)" ]; then
             echo 'active=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         if: steps.window.outputs.active == 'true'
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-python@v5
         if: steps.window.outputs.active == 'true'
         with:
           python-version: '3.12'
       - name: Validate parser
         if: steps.window.outputs.active == 'true'
-        run: python -m unittest test_event_rankings.py
-      - name: Read latest published rankings
+        run: python -m unittest test_event_rankings.py test_collect_event_rankings.py
+      - name: Collect and publish at five-minute intervals
         if: steps.window.outputs.active == 'true'
-        id: fetch
-        continue-on-error: true
-        run: python update_event_rankings.py
-      - name: Publish data and freshness status
-        if: steps.window.outputs.active == 'true'
-        run: |
-          git add event-rankings.json
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh published iSTEMn event rankings'
-            git pull --rebase origin "${{ github.ref_name }}"
-            git push origin "HEAD:${{ github.ref_name }}"
-          fi
-      - name: Report unavailable sources
-        if: steps.window.outputs.active == 'true' && steps.fetch.outcome == 'failure'
-        run: |
-          echo 'All division sources were unavailable; previous values were retained with error status.'
-          exit 1
+        env:
+          COLLECTOR_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python -u collect_event_rankings.py --branch "$COLLECTOR_BRANCH" --max-seconds 19800
