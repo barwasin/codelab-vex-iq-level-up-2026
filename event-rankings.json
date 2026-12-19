@@ -9,8 +9,8 @@
       "divisionId": 1,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-a",
-      "fetchedAt": "2026-12-19T05:50:57Z",
-      "lastAttemptAt": "2026-12-19T05:50:57Z",
+      "fetchedAt": "2026-12-19T05:55:57Z",
+      "lastAttemptAt": "2026-12-19T05:55:57Z",
       "status": "ok",
       "error": null,
       "rankings": {
@@ -28,9 +28,9 @@
         },
         "13793T": {
           "rank": 32,
-          "average": 237.6,
+          "average": 233.5,
           "high": 282,
-          "total": 1188
+          "total": 1401
         },
         "1608V": {
           "rank": 26,
@@ -57,10 +57,10 @@
           "total": 1468
         },
         "1935A": {
-          "rank": 14,
-          "average": 262.6,
+          "rank": 13,
+          "average": 267,
           "high": 338,
-          "total": 1313
+          "total": 1602
         },
         "20259B": {
           "rank": 8,
@@ -117,7 +117,7 @@
           "total": 946
         },
         "3883X": {
-          "rank": 31,
+          "rank": 30,
           "average": 238.4,
           "high": 264,
           "total": 1192
@@ -135,10 +135,10 @@
           "total": 835
         },
         "5024V": {
-          "rank": 27,
-          "average": 242,
+          "rank": 31,
+          "average": 237.17,
           "high": 265,
-          "total": 1210
+          "total": 1423
         },
         "5060X": {
           "rank": 18,
@@ -195,7 +195,7 @@
           "total": 620
         },
         "60600B": {
-          "rank": 5,
+          "rank": 6,
           "average": 281.6,
           "high": 333,
           "total": 1408
@@ -285,7 +285,7 @@
           "total": 1282
         },
         "68911V": {
-          "rank": 29,
+          "rank": 28,
           "average": 241.8,
           "high": 264,
           "total": 1209
@@ -309,7 +309,7 @@
           "total": 1457
         },
         "7755D": {
-          "rank": 13,
+          "rank": 14,
           "average": 265.6,
           "high": 324,
           "total": 1328
@@ -345,10 +345,10 @@
           "total": 1424
         },
         "8186A": {
-          "rank": 6,
-          "average": 280.4,
+          "rank": 5,
+          "average": 281.83,
           "high": 348,
-          "total": 1402
+          "total": 1691
         },
         "8188A": {
           "rank": 17,
@@ -369,7 +369,7 @@
           "total": 779
         },
         "85201A": {
-          "rank": 28,
+          "rank": 27,
           "average": 242,
           "high": 348,
           "total": 1210
@@ -417,7 +417,7 @@
           "total": 1394
         },
         "98958A": {
-          "rank": 30,
+          "rank": 29,
           "average": 240.4,
           "high": 294,
           "total": 1202
@@ -450,16 +450,16 @@
       "divisionId": 2,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/2/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-b",
-      "fetchedAt": "2026-12-19T05:50:57Z",
-      "lastAttemptAt": "2026-12-19T05:50:57Z",
+      "fetchedAt": "2026-12-19T05:55:57Z",
+      "lastAttemptAt": "2026-12-19T05:55:57Z",
       "status": "ok",
       "error": null,
       "rankings": {
         "10492V": {
-          "rank": 38,
-          "average": 277.25,
+          "rank": 33,
+          "average": 285.4,
           "high": 324,
-          "total": 1109
+          "total": 1427
         },
         "10492X": {
           "rank": 55,
@@ -468,7 +468,7 @@
           "total": 1283
         },
         "1077A": {
-          "rank": 37,
+          "rank": 40,
           "average": 280.6,
           "high": 343,
           "total": 1403
@@ -486,7 +486,7 @@
           "total": 1007
         },
         "1185A": {
-          "rank": 42,
+          "rank": 44,
           "average": 272.4,
           "high": 330,
           "total": 1362
@@ -498,13 +498,13 @@
           "total": 1475
         },
         "139A": {
-          "rank": 48,
+          "rank": 50,
           "average": 267.6,
           "high": 306,
           "total": 1338
         },
         "1665A": {
-          "rank": 35,
+          "rank": 37,
           "average": 284.4,
           "high": 318,
           "total": 1422
@@ -528,7 +528,7 @@
           "total": 1473
         },
         "20258A": {
-          "rank": 33,
+          "rank": 34,
           "average": 285,
           "high": 330,
           "total": 1140
@@ -570,7 +570,7 @@
           "total": 1280
         },
         "3872Y": {
-          "rank": 6,
+          "rank": 5,
           "average": 320.25,
           "high": 354,
           "total": 1281
@@ -588,7 +588,7 @@
           "total": 1450
         },
         "41091X": {
-          "rank": 40,
+          "rank": 42,
           "average": 276.8,
           "high": 308,
           "total": 1384
@@ -606,13 +606,13 @@
           "total": 1605
         },
         "5090V": {
-          "rank": 34,
+          "rank": 35,
           "average": 285,
           "high": 306,
           "total": 1425
         },
         "52068A": {
-          "rank": 50,
+          "rank": 52,
           "average": 265.4,
           "high": 320,
           "total": 1327
@@ -624,7 +624,7 @@
           "total": 1585
         },
         "5521A": {
-          "rank": 43,
+          "rank": 45,
           "average": 271.2,
           "high": 312,
           "total": 1356
@@ -642,25 +642,25 @@
           "total": 955
         },
         "5610M": {
-          "rank": 39,
+          "rank": 41,
           "average": 277.2,
           "high": 318,
           "total": 1386
         },
         "58966A": {
-          "rank": 47,
+          "rank": 49,
           "average": 267.6,
           "high": 354,
           "total": 1338
         },
         "62526S": {
-          "rank": 36,
+          "rank": 39,
           "average": 281.4,
           "high": 333,
           "total": 1407
         },
         "62526X": {
-          "rank": 59,
+          "rank": 60,
           "average": 250.4,
           "high": 300,
           "total": 1252
@@ -684,7 +684,7 @@
           "total": 833
         },
         "662V": {
-          "rank": 44,
+          "rank": 46,
           "average": 269.4,
           "high": 344,
           "total": 1347
@@ -696,13 +696,13 @@
           "total": 1128
         },
         "68966A": {
-          "rank": 41,
+          "rank": 43,
           "average": 275.2,
           "high": 330,
           "total": 1376
         },
         "728K": {
-          "rank": 46,
+          "rank": 48,
           "average": 267.8,
           "high": 301,
           "total": 1339
@@ -726,7 +726,7 @@
           "total": 1613
         },
         "7789A": {
-          "rank": 45,
+          "rank": 47,
           "average": 268.5,
           "high": 290,
           "total": 1074
@@ -738,10 +738,10 @@
           "total": 1556
         },
         "779F": {
-          "rank": 60,
-          "average": 248.5,
+          "rank": 58,
+          "average": 253.2,
           "high": 278,
-          "total": 994
+          "total": 1266
         },
         "8015A": {
           "rank": 31,
@@ -762,7 +762,7 @@
           "total": 630
         },
         "83696A": {
-          "rank": 58,
+          "rank": 59,
           "average": 252.2,
           "high": 279,
           "total": 1261
@@ -804,10 +804,10 @@
           "total": 1558
         },
         "8877M": {
-          "rank": 49,
-          "average": 267.5,
-          "high": 308,
-          "total": 1070
+          "rank": 36,
+          "average": 284.8,
+          "high": 354,
+          "total": 1424
         },
         "88967A": {
           "rank": 9,
@@ -835,12 +835,12 @@
         },
         "9199A": {
           "rank": 51,
-          "average": 265.25,
+          "average": 266.6,
           "high": 330,
-          "total": 1061
+          "total": 1333
         },
         "921A": {
-          "rank": 7,
+          "rank": 6,
           "average": 320,
           "high": 344,
           "total": 1600
@@ -852,10 +852,10 @@
           "total": 1639
         },
         "9437A": {
-          "rank": 52,
-          "average": 263.75,
-          "high": 306,
-          "total": 1055
+          "rank": 38,
+          "average": 281.8,
+          "high": 354,
+          "total": 1409
         },
         "95111D": {
           "rank": 20,
@@ -888,10 +888,10 @@
           "total": 1509
         },
         "98788F": {
-          "rank": 5,
-          "average": 320.5,
+          "rank": 7,
+          "average": 320,
           "high": 354,
-          "total": 1282
+          "total": 1600
         },
         "99663D": {
           "rank": 72,
@@ -909,13 +909,13 @@
       "divisionId": 1,
       "sourceUrl": "https://events.vex.com/api/v2/events/64433/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-a",
-      "fetchedAt": "2026-12-19T05:50:57Z",
-      "lastAttemptAt": "2026-12-19T05:50:57Z",
+      "fetchedAt": "2026-12-19T05:55:57Z",
+      "lastAttemptAt": "2026-12-19T05:55:57Z",
       "status": "ok",
       "error": null,
       "rankings": {
         "12184Z": {
-          "rank": 13,
+          "rank": 12,
           "average": 240.17,
           "high": 314,
           "total": 1441
@@ -927,7 +927,7 @@
           "total": 1251
         },
         "13863J": {
-          "rank": 15,
+          "rank": 14,
           "average": 236.83,
           "high": 351,
           "total": 1421
@@ -939,7 +939,7 @@
           "total": 1702
         },
         "20259E": {
-          "rank": 17,
+          "rank": 16,
           "average": 232.67,
           "high": 312,
           "total": 1396
@@ -987,7 +987,7 @@
           "total": 922
         },
         "5491Z": {
-          "rank": 16,
+          "rank": 15,
           "average": 233.33,
           "high": 312,
           "total": 1400
@@ -999,7 +999,7 @@
           "total": 994
         },
         "5900X": {
-          "rank": 9,
+          "rank": 8,
           "average": 256.17,
           "high": 315,
           "total": 1537
@@ -1011,10 +1011,10 @@
           "total": 1111
         },
         "62626V": {
-          "rank": 8,
-          "average": 260,
+          "rank": 18,
+          "average": 226.33,
           "high": 363,
-          "total": 1560
+          "total": 1358
         },
         "63714Z": {
           "rank": 34,
@@ -1035,7 +1035,7 @@
           "total": 530
         },
         "68080C": {
-          "rank": 14,
+          "rank": 13,
           "average": 239.5,
           "high": 303,
           "total": 1437
@@ -1065,7 +1065,7 @@
           "total": 1783
         },
         "85556A": {
-          "rank": 12,
+          "rank": 11,
           "average": 242.67,
           "high": 290,
           "total": 1456
@@ -1095,13 +1095,13 @@
           "total": 1562
         },
         "95111B": {
-          "rank": 11,
+          "rank": 10,
           "average": 246.83,
           "high": 342,
           "total": 1481
         },
         "95656B": {
-          "rank": 18,
+          "rank": 17,
           "average": 229.67,
           "high": 348,
           "total": 1378
@@ -1113,7 +1113,7 @@
           "total": 1353
         },
         "96688A": {
-          "rank": 10,
+          "rank": 9,
           "average": 255.83,
           "high": 300,
           "total": 1535
@@ -1152,8 +1152,8 @@
       "divisionId": 2,
       "sourceUrl": "https://events.vex.com/api/v2/events/64433/divisions/2/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-b",
-      "fetchedAt": "2026-12-19T05:50:58Z",
-      "lastAttemptAt": "2026-12-19T05:50:58Z",
+      "fetchedAt": "2026-12-19T05:55:58Z",
+      "lastAttemptAt": "2026-12-19T05:55:58Z",
       "status": "ok",
       "error": null,
       "rankings": {
@@ -1254,7 +1254,7 @@
           "total": 1594
         },
         "68618X": {
-          "rank": 4,
+          "rank": 3,
           "average": 327.4,
           "high": 360,
           "total": 1637
@@ -1296,7 +1296,7 @@
           "total": 1458
         },
         "84454A": {
-          "rank": 36,
+          "rank": 37,
           "average": 226.67,
           "high": 270,
           "total": 1360
@@ -1320,10 +1320,10 @@
           "total": 1417
         },
         "86995G": {
-          "rank": 3,
-          "average": 330.4,
+          "rank": 5,
+          "average": 321.67,
           "high": 354,
-          "total": 1652
+          "total": 1930
         },
         "88613E": {
           "rank": 38,
@@ -1332,13 +1332,13 @@
           "total": 1243
         },
         "88660X": {
-          "rank": 37,
-          "average": 221,
+          "rank": 36,
+          "average": 230.5,
           "high": 344,
-          "total": 1105
+          "total": 1383
         },
         "89166A": {
-          "rank": 5,
+          "rank": 4,
           "average": 327,
           "high": 354,
           "total": 1962
