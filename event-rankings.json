@@ -10,9 +10,9 @@
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-a",
       "fetchedAt": "2026-12-19T04:30:35Z",
-      "lastAttemptAt": "2026-12-19T04:30:35Z",
-      "status": "ok",
-      "error": null,
+      "lastAttemptAt": "2026-12-19T04:35:55Z",
+      "status": "error",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests",
       "rankings": {
         "1007A": {
           "rank": 59,
@@ -452,8 +452,8 @@
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-b",
       "fetchedAt": "2026-12-19T04:30:35Z",
       "lastAttemptAt": "2026-12-19T04:30:35Z",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "Source rate limited; not requested until 2026-12-19T04:40:56Z",
       "rankings": {
         "10492V": {
           "rank": 40,
@@ -911,8 +911,8 @@
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-a",
       "fetchedAt": "2026-12-19T04:30:35Z",
       "lastAttemptAt": "2026-12-19T04:30:35Z",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "Source rate limited; not requested until 2026-12-19T04:40:56Z",
       "rankings": {
         "12184Z": {
           "rank": 13,
@@ -1154,8 +1154,8 @@
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-b",
       "fetchedAt": "2026-12-19T04:30:36Z",
       "lastAttemptAt": "2026-12-19T04:30:36Z",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "Source rate limited; not requested until 2026-12-19T04:40:56Z",
       "rankings": {
         "1032V": {
           "rank": 6,
@@ -1394,5 +1394,5 @@
       }
     }
   },
-  "retryAt": null
+  "retryAt": "2026-12-19T04:40:56Z"
 }
