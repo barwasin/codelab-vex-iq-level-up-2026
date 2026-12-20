@@ -9,8 +9,8 @@
       "divisionId": 1,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-a",
-      "fetchedAt": "2026-12-20T00:01:51Z",
-      "lastAttemptAt": "2026-12-20T00:01:51Z",
+      "fetchedAt": "2026-12-20T00:06:51Z",
+      "lastAttemptAt": "2026-12-20T00:06:51Z",
       "status": "ok",
       "error": null,
       "rankings": {
@@ -450,8 +450,8 @@
       "divisionId": 2,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/2/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-b",
-      "fetchedAt": "2026-12-20T00:01:51Z",
-      "lastAttemptAt": "2026-12-20T00:01:51Z",
+      "fetchedAt": "2026-12-20T00:06:51Z",
+      "lastAttemptAt": "2026-12-20T00:06:51Z",
       "status": "ok",
       "error": null,
       "rankings": {
@@ -910,9 +910,9 @@
       "sourceUrl": "https://events.vex.com/api/v2/events/64433/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-a",
       "fetchedAt": "2026-12-20T00:01:51Z",
-      "lastAttemptAt": "2026-12-20T00:01:51Z",
-      "status": "ok",
-      "error": null,
+      "lastAttemptAt": "2026-12-20T00:06:51Z",
+      "status": "error",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests",
       "rankings": {
         "12184Z": {
           "rank": 13,
@@ -1154,8 +1154,8 @@
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-b",
       "fetchedAt": "2026-12-20T00:01:52Z",
       "lastAttemptAt": "2026-12-20T00:01:52Z",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "Source rate limited; not requested until 2026-12-20T00:11:52Z",
       "rankings": {
         "1032V": {
           "rank": 7,
@@ -1394,5 +1394,5 @@
       }
     }
   },
-  "retryAt": null
+  "retryAt": "2026-12-20T00:11:52Z"
 }
