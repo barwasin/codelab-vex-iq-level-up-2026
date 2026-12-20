@@ -9,10 +9,10 @@
       "divisionId": 1,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-a",
-      "fetchedAt": "2026-12-20T10:22:18Z",
-      "lastAttemptAt": "2026-12-20T10:27:18Z",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "fetchedAt": "2026-12-20T10:32:18Z",
+      "lastAttemptAt": "2026-12-20T10:32:18Z",
+      "status": "ok",
+      "error": null,
       "rankings": {
         "1007A": {
           "rank": 52,
@@ -450,10 +450,10 @@
       "divisionId": 2,
       "sourceUrl": "https://events.vex.com/api/v2/events/64432/divisions/2/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4432.html#division-b",
-      "fetchedAt": "2026-12-20T10:22:18Z",
-      "lastAttemptAt": "2026-12-20T10:22:18Z",
-      "status": "error",
-      "error": "Source rate limited; not requested until 2026-12-20T10:32:18Z",
+      "fetchedAt": "2026-12-20T10:32:18Z",
+      "lastAttemptAt": "2026-12-20T10:32:18Z",
+      "status": "ok",
+      "error": null,
       "rankings": {
         "10492V": {
           "rank": 44,
@@ -910,9 +910,9 @@
       "sourceUrl": "https://events.vex.com/api/v2/events/64433/divisions/1/rankings?per_page=250",
       "eventUrl": "https://events.vex.com/robot-competitions/vex-iq-competition/RE-VIQRC-26-4433.html#division-a",
       "fetchedAt": "2026-12-20T10:22:19Z",
-      "lastAttemptAt": "2026-12-20T10:22:19Z",
+      "lastAttemptAt": "2026-12-20T10:32:18Z",
       "status": "error",
-      "error": "Source rate limited; not requested until 2026-12-20T10:32:18Z",
+      "error": "HTTPError: HTTP Error 429: Too Many Requests",
       "rankings": {
         "12184Z": {
           "rank": 13,
@@ -1155,7 +1155,7 @@
       "fetchedAt": "2026-12-20T10:22:19Z",
       "lastAttemptAt": "2026-12-20T10:22:19Z",
       "status": "error",
-      "error": "Source rate limited; not requested until 2026-12-20T10:32:18Z",
+      "error": "Source rate limited; not requested until 2026-12-20T10:37:19Z",
       "rankings": {
         "1032V": {
           "rank": 7,
@@ -1394,5 +1394,5 @@
       }
     }
   },
-  "retryAt": "2026-12-20T10:32:18Z"
+  "retryAt": "2026-12-20T10:37:19Z"
 }
